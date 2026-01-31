@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEXTATION – Past Simple (Regular & Irregular Verbs)</title>
+  <style>
+    :root {
+      /* NEXTATION WEBSITE — COLOUR SYSTEM (from your PDF) */
+      --bg-main: #02030b; /* Page background */
+      --bg-gradient: radial-gradient(circle at top, #1c1f3b 0%, #050716 45%, #02030b 100%);
+      /* Surfaces / Cards */
+      --card-bg: rgba(15, 18, 40, 0.92);        /* Lesson panels */
+      --card-soft-bg: rgba(18, 21, 50, 0.88);   /* Tab cards and navigation buttons */
+      /* Neon accents */
+      --accent-cyan: #4ef2ff;   /* Cyan highlight around edges */
+      --accent-pink: #ff2f92;   /* Magenta highlight for buttons */
+      --accent-green: #4dff9b;  /* Success / tab completed mark */
+      --accent-yello: #ffe25f;  /* Accent blended in text gradients */
+      --accent-purple: #aa5dff; /* Hover glows and edges */
+      /* Text and borders */
+      --muted: rgba(255,255,255,0.65);
+      --border-glow: rgba(120,120,255,0.45);
+      /* Shadows */
+      --shadow-strong: 0 0 36px rgba(130,80,255,0.6);
+      --shadow-soft: 0 0 20px rgba(0,0,0,0.65);
+      /* Radii and transitions */
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.28s ease-out;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg-gradient);
+      color:#fff;
+      min-height:100vh;
+      padding:32px 24px; /* Increased padding for more overall space */
+      display:flex;
+      justify-content:center;
+      line-height:1.8; /* Increased line height for better readability */
+    }
+    .app{max-width:1100px;width:100%;}
+
+    /* HEADER */
+    .neon-header{
+      position:relative;
+      padding:22px 24px 18px;
+      border-radius:var(--radius-lg);
+      background:rgba(3,5,20,0.9);
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--border-glow);
+      margin-bottom:32px; /* Increased margin-bottom */
+      overflow:hidden;
+    }
+    .neon-header::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:linear-gradient(90deg,#00f5ff,#ff2f92,#ffe25f,#4dff9b);
+      opacity:0.5;
+      mix-blend-mode:screen;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .header-main{display:flex;align-items:center;gap:20px;margin-bottom:12px;} /* Increased gap and margin */
+    .teacher-orb{
+      width:68px;height:68px;border-radius:50%;
+      background:radial-gradient(circle,#ffffff 0%,#00fff0 35%,#ff2f92 70%,#02030b 100%);
+      box-shadow:0 0 24px rgba(0,255,255,0.7),0 0 32px rgba(255,0,160,0.55);
+      flex-shrink:0;
+    }
+    .brand-title{
+      font-size:1.45rem;
+      background:linear-gradient(90deg,#4ef2ff,#ff2f92);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:700;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      margin-bottom:6px; /* Increased margin */
+    }
+    .brand-sub{
+      color:var(--muted);
+      font-size:0.95rem;
+      margin-top:4px; /* Increased margin */
+    }
+    .lesson-title{
+      margin-top:18px; /* Increased margin */
+      font-size:1.35rem; /* Slightly larger for emphasis */
+      color:var(--accent-cyan);
+      text-shadow:0 0 12px rgba(78,242,255,0.4);
+    }
+
+    .controls-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-top:18px; /* Increased margin */
+      font-size:0.9rem;
+    }
+    .small-btn{
+      padding:8px 14px; /* Slightly larger padding */
+      border-radius:999px;
+      border:1px dashed rgba(255,255,255,0.35);
+      background:transparent;
+      color:#fff;
+      cursor:pointer;
+      font-size:0.85rem; /* Slightly larger font */
+      display:inline-flex;
+      align-items:center;
+      gap:8px; /* Increased gap */
+      transition:all var(--transition-fast);
+    }
+    .small-btn:hover{
+      border-color:var(--accent-cyan);
+      box-shadow:0 0 16px rgba(78,242,255,0.5);
+      background:rgba(4,10,40,0.9);
+    }
+
+    /* TABS */
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-bottom:28px; /* Increased margin */
+      justify-content:center;
+    }
+    .tab{
+      padding:10px 18px; /* Increased padding */
+      border-radius:var(--radius-md);
+      background:radial-gradient(circle at top, rgba(255,255,255,0.09), rgba(7,10,28,0.96));
+      border:1px solid rgba(130,140,200,0.4);
+      color:rgba(255,255,255,0.8);
+      cursor:pointer;
+      font-size:0.95rem; /* Slightly larger font */
+      font-weight:500;
+      transition:all var(--transition-fast);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      gap:8px; /* Gap for emoji/icon */
+    }
+    .tab:hover{
+      border-color:var(--accent-purple); /* Changed to purple for consistency with PDF */
+      box-shadow:0 0 20px rgba(120,120,255,0.35);
+      color:white;
+    }
+    .tab.active{
+      background:radial-gradient(circle at top, rgba(255,255,255,0.15), rgba(21,13,51,0.98));
+      border-color:var(--accent-green);
+      box-shadow:0 0 24px rgba(79,255,204,0.55);
+      color:white;
+      font-weight:600;
+    }
+    .tab.completed::after{
+      content:'✅';
+      position:absolute;
+      top:4px;
+      right:4px;
+      font-size:0.7em;
+      opacity:0.8;
+    }
+
+    /* MAIN CONTENT PANELS */
+    .card-inner{
+      background:linear-gradient(135deg, rgba(13,16,40,0.98), rgba(6,8,26,0.98));
+      border-radius:var(--radius-lg);
+      padding:32px; /* Increased padding */
+      margin-bottom:28px; /* Increased margin */
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(120,120,255,0.32);
+    }
+    .card-inner::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at top left, rgba(87,57,255,0.35), transparent 70%);
+      opacity:0.2;
+      pointer-events:none;
+      z-index:0;
+    }
+    .section-title{
+      font-size:1.6rem;
+      color:var(--accent-cyan);
+      margin-bottom:18px; /* Increased margin */
+      text-shadow:0 0 10px rgba(78,242,255,0.4);
+      font-weight:700;
+      position:relative;
+      z-index:1;
+    }
+    .section-sub{
+      font-size:1.1rem;
+      color:var(--muted);
+      margin-bottom:24px; /* Increased margin */
+      position:relative;
+      z-index:1;
+    }
+    .sub-title{
+      font-size:1.3rem;
+      color:var(--accent-yello);
+      margin-top:28px; /* Increased margin */
+      margin-bottom:16px; /* Increased margin */
+      font-weight:600;
+      position:relative;
+      z-index:1;
+    }
+    .explanation-block{
+      background:var(--card-soft-bg);
+      border-left:4px solid var(--accent-purple);
+      padding:18px 22px; /* Increased padding */
+      margin-top:24px; /* Increased margin */
+      margin-bottom:24px; /* Increased margin */
+      border-radius:var(--radius-md);
+      box-shadow:0 0 15px rgba(0,0,0,0.3);
+      position:relative;
+      z-index:1;
+    }
+    .explanation-block p{
+      margin-bottom:12px; /* Spacing for paragraphs inside blocks */
+    }
+    .explanation-block p:last-child{
+      margin-bottom:0;
+    }
+    .highlight{
+      color:var(--accent-pink);
+      font-weight:bold;
+    }
+    .text-green{color:var(--accent-green);}
+    .text-cyan{color:var(--accent-cyan);}
+    .text-yellow{color:var(--accent-yello);}
+    .text-purple{color:var(--accent-purple);}
+
+    /* EXAMPLES */
+    .example-container{
+      background:rgba(255,255,255,0.05);
+      border-radius:var(--radius-md);
+      padding:20px; /* Increased padding */
+      margin-bottom:28px; /* Increased margin */
+      border:1px solid rgba(255,255,255,0.1);
+      position:relative;
+      z-index:1;
+    }
+    .example-en{
+      font-size:1.5rem;
+      font-weight:700;
+      color:var(--accent-cyan);
+      margin-bottom:12px; /* Increased margin */
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .example-pt{
+      font-size:1.1rem;
+      color:var(--muted);
+      margin-bottom:18px; /* Increased margin */
+    }
+    .blocks-label{
+      font-size:0.95rem;
+      color:var(--accent-yello);
+      margin-bottom:8px;
+      display:block;
+    }
+    .block-container{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:20px; /* Increased margin */
+    }
+    .block{
+      background:var(--card-soft-bg);
+      padding:8px 14px;
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.2);
+      font-size:1.05rem;
+      font-weight:500;
+      color:var(--accent-green);
+    }
+    .block.irregular{
+      color:var(--accent-pink);
+      border-color:var(--accent-pink);
+    }
+    .super-tip{
+      background:rgba(78,242,255,0.1);
+      border-left:4px solid var(--accent-cyan);
+      padding:16px 20px; /* Increased padding */
+      margin-top:24px; /* Increased margin */
+      margin-bottom:24px; /* Increased margin */
+      border-radius:var(--radius-md);
+      font-size:1rem;
+      color:white;
+      position:relative;
+      z-index:1;
+    }
+    .super-tip strong{
+      color:var(--accent-cyan);
+    }
+
+    /* Micro Practice Section */
+    .micro-practice-section{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-md);
+      padding:20px; /* Increased padding */
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+      position:relative;
+      z-index:1;
+    }
+    .micro-practice-section h4{
+      font-size:1.15rem;
+      color:var(--accent-yello);
+      margin-bottom:16px; /* Increased margin */
+    }
+    .micro-practice-section .input-group{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:12px; /* Increased margin */
+      align-items:center;
+    }
+    .micro-practice-section .input-group label{
+      color:var(--muted);
+      font-size:0.9rem;
+      flex-basis:100%; /* Ensure label takes full width */
+      margin-bottom:4px;
+    }
+    .micro-practice-section .input-group input[type="text"]{
+      flex-grow:1;
+      padding:10px 14px;
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.3);
+      background:rgba(0,0,0,0.3);
+      color:white;
+      font-size:1rem;
+      min-width:120px;
+    }
+    .micro-practice-section .check-btn{
+      background:var(--accent-green);
+      color:var(--bg-main);
+      padding:10px 18px;
+      border:none;
+      border-radius:var(--radius-sm);
+      cursor:pointer;
+      font-weight:bold;
+      font-size:0.95rem;
+      margin-top:16px; /* Increased margin */
+      transition:background var(--transition-fast);
+    }
+    .micro-practice-section .check-btn:hover{
+      background:lighten(#4dff9b, 10%);
+    }
+    .feedback-message{
+      margin-top:16px; /* Increased margin */
+      font-size:1rem;
+      font-weight:500;
+    }
+
+    /* General Exercise Section */
+    .exercise-section{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:32px; /* Increased margin */
+      margin-bottom:32px; /* Increased margin */
+      position:relative;
+      z-index:1;
+    }
+    .exercise-section h3{
+      font-size:1.3rem;
+      color:var(--accent-pink);
+      margin-bottom:18px; /* Increased margin */
+    }
+    .exercise-section p{
+      margin-bottom:16px; /* Increased margin */
+    }
+    .exercise-section .input-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:18px; /* Increased margin */
+      align-items:center;
+    }
+    .exercise-section .input-row select,
+    .exercise-section .input-row input[type="text"]{
+      padding:10px 14px;
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.3);
+      background:rgba(0,0,0,0.3);
+      color:white;
+      font-size:1rem;
+      flex-grow:1;
+      min-width:100px;
+    }
+    .exercise-section .input-row select option{
+      background:var(--card-bg);
+      color:white;
+    }
+    .exercise-section .full-sentence-input{
+      width:100%;
+      margin-top:12px; /* Increased margin */
+    }
+    .exercise-section .full-sentence-input label{
+      display:block;
+      color:var(--muted);
+      margin-bottom:8px;
+      font-size:0.95rem;
+    }
+    .exercise-section .full-sentence-input input{
+      width:100%;
+    }
+    .exercise-section .check-btn{
+      background:var(--accent-pink);
+      color:var(--bg-main);
+      padding:12px 22px;
+      border:none;
+      border-radius:var(--radius-sm);
+      cursor:pointer;
+      font-weight:bold;
+      font-size:1rem;
+      margin-top:20px; /* Increased margin */
+      transition:background var(--transition-fast);
+    }
+    .exercise-section .check-btn:hover{
+      background:lighten(#ff2f92, 10%);
+    }
+
+    /* Writing Area */
+    .writing-area{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:32px; /* Increased margin */
+      margin-bottom:32px; /* Increased margin */
+      position:relative;
+      z-index:1;
+    }
+    .writing-area h3{
+      font-size:1.3rem;
+      color:var(--accent-yello);
+      margin-bottom:18px; /* Increased margin */
+    }
+    .writing-area textarea{
+      width:100%;
+      min-height:180px;
+      padding:14px;
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.3);
+      background:rgba(0,0,0,0.3);
+      color:white;
+      font-size:1.05rem;
+      line-height:1.6;
+      margin-bottom:12px; /* Increased margin */
+      resize:vertical;
+    }
+    .char-counter{
+      font-size:0.9rem;
+      color:var(--muted);
+      text-align:right;
+      display:block;
+    }
+
+    /* Practice Audio Section */
+    .practice-row{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:20px;
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+      background:var(--card-soft-bg);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-md);
+      padding:20px; /* Increased padding */
+    }
+    .record-btn{
+      background:rgba(255,255,255,0.1);
+      color:white;
+      padding:12px 22px;
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:999px;
+      cursor:pointer;
+      font-size:1rem;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:all var(--transition-fast);
+    }
+    .record-btn:hover{
+      background:rgba(255,255,255,0.2);
+      border-color:var(--accent-pink);
+      box-shadow:0 0 15px rgba(255,47,146,0.4);
+    }
+    .record-btn.recording{
+      background:rgba(255,47,146,0.8);
+      border-color:var(--accent-pink);
+      box-shadow:0 0 20px rgba(255,47,146,0.7);
+      animation:pulse-record 1.5s infinite;
+    }
+    @keyframes pulse-record {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .audio-wrapper{
+      flex-grow:1;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    #audio-status{
+      font-size:0.95rem;
+      color:var(--muted);
+    }
+    .delete-btn{
+      background:none;
+      border:none;
+      color:rgba(255,255,255,0.5);
+      font-size:0.85rem;
+      cursor:pointer;
+      text-decoration:underline;
+      transition:color var(--transition-fast);
+      align-self:flex-start; /* Align to top */
+    }
+    .delete-btn:hover{
+      color:var(--accent-pink);
+    }
+
+    /* FOOTER */
+    .footer-nav{
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      margin-top:32px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+    }
+    .footer-nav .primary-btn, .footer-nav .secondary-btn{
+      padding:12px 24px;
+      border-radius:var(--radius-md);
+      font-size:1.05rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:all var(--transition-fast);
+      flex-grow:1;
+      text-align:center;
+    }
+    .footer-nav .primary-btn{
+      background:var(--accent-pink);
+      color:var(--bg-main);
+      border:1px solid var(--accent-pink);
+    }
+    .footer-nav .primary-btn:hover{
+      background:lighten(#ff2f92, 10%);
+      box-shadow:0 0 20px rgba(255,47,146,0.6);
+    }
+    .footer-nav .secondary-btn{
+      background:transparent;
+      color:var(--accent-cyan);
+      border:1px solid var(--accent-cyan);
+    }
+    .footer-nav .secondary-btn:hover{
+      background:rgba(78,242,255,0.1);
+      box-shadow:0 0 20px rgba(78,242,255,0.6);
+    }
+
+    .export-bar{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:var(--radius-md);
+      padding:16px 20px;
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px;
+      font-size:0.9rem;
+      color:var(--muted);
+    }
+    .export-bar .small-btn{
+      margin-left:8px;
+      background:rgba(78,242,255,0.15);
+      border-color:var(--accent-cyan);
+    }
+    .export-bar .small-btn:hover{
+      background:rgba(78,242,255,0.25);
+      box-shadow:0 0 10px rgba(78,242,255,0.4);
+    }
+    .export-bar span{
+      flex-shrink:0;
+    }
+
+    .footer-meta{
+      text-align:center;
+      font-size:0.85rem;
+      color:rgba(255,255,255,0.4);
+      margin-top:40px; /* Increased margin */
+      line-height:1.6;
+    }
+    .footer-meta .brand{
+      color:var(--accent-pink);
+      font-weight:bold;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body{padding:16px;}
+      .neon-header{padding:16px;margin-bottom:24px;}
+      .header-main{flex-direction:column;text-align:center;gap:12px;margin-bottom:8px;}
+      .teacher-orb{width:56px;height:56px;}
+      .brand-title{font-size:1.2rem;}
+      .brand-sub{font-size:0.8rem;}
+      .lesson-title{font-size:1.1rem;margin-top:12px;}
+      .tabs{gap:8px;margin-bottom:20px;}
+      .tab{padding:8px 12px;font-size:0.85rem;}
+      .card-inner{padding:24px;margin-bottom:24px;}
+      .section-title{font-size:1.4rem;margin-bottom:14px;}
+      .section-sub{font-size:1rem;margin-bottom:20px;}
+      .sub-title{font-size:1.1rem;margin-top:24px;margin-bottom:12px;}
+      .explanation-block{padding:16px;margin-top:20px;margin-bottom:20px;}
+      .example-en{font-size:1.3rem;gap:8px;}
+      .example-pt{font-size:1rem;}
+      .block{font-size:0.95rem;}
+      .super-tip{padding:14px 18px;margin-top:20px;margin-bottom:20px;}
+      .micro-practice-section{padding:18px;margin-top:24px;margin-bottom:24px;}
+      .micro-practice-section h4{font-size:1.05rem;margin-bottom:12px;}
+      .micro-practice-section .input-group input[type="text"]{min-width:unset;}
+      .exercise-section{padding:20px;margin-top:28px;margin-bottom:28px;}
+      .exercise-section h3{font-size:1.2rem;margin-bottom:16px;}
+      .exercise-section .input-row{flex-direction:column;align-items:stretch;gap:8px;}
+      .exercise-section .input-row select, .exercise-section .input-row input[type="text"]{width:100%;}
+      .writing-area{padding:20px;margin-top:28px;margin-bottom:28px;}
+      .writing-area h3{font-size:1.2rem;margin-bottom:16px;}
+      .practice-row{flex-direction:column;align-items:stretch;gap:15px;padding:18px;margin-top:24px;margin-bottom:24px;}
+      .record-btn{width:100%;justify-content:center;}
+      .audio-wrapper{width:100%;}
+      .delete-btn{align-self:center;}
+      .footer-nav{flex-direction:column;gap:10px;margin-top:28px;margin-bottom:24px;}
+      .export-bar{flex-direction:column;align-items:stretch;padding:14px 18px;margin-top:24px;margin-bottom:24px;}
+      .export-bar .small-btn{margin-left:0;width:100%;justify-content:center;}
+      .export-bar span{text-align:center;width:100%;}
+      .footer-meta{margin-top:30px;}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="neon-header">
+    <div class="header-main">
+      <div class="teacher-orb"></div>
+      <div>
+        <h1 class="brand-title">NEXTATION</h1>
+        <p class="brand-sub">Seu atalho para a fluência em inglês</p>
+      </div>
+    </div>
+    <h2 class="lesson-title">🕰️ Past Simple: Verbos Regulares e Irregulares (O Passado Simples)</h2>
+    <div class="controls-row">
+      <button class="small-btn" onclick="speak('Past Simple. Regular and Irregular Verbs. The Simple Past.')">
+        🔊 Ouvir Título
+      </button>
+      <button class="small-btn" onclick="window.print()">
+        📄 Exportar em PDF
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="overview" role="tab" aria-selected="true" onclick="showTab('overview')">
+      🧠 Overview
+    </button>
+    <button class="tab" data-tab="visited" role="tab" aria-selected="false" onclick="showTab('visited')">
+      🏡 I visited...
+    </button>
+    <button class="tab" data-tab="watched" role="tab" aria-selected="false" onclick="showTab('watched')">
+      🍿 She watched...
+    </button>
+    <button class="tab" data-tab="worked" role="tab" aria-selected="false" onclick="showTab('worked')">
+      💻 We worked...
+    </button>
+    <button class="tab" data-tab="went" role="tab" aria-selected="false" onclick="showTab('went')">
+      🚶‍♂️ He went...
+    </button>
+    <button class="tab" data-tab="had" role="tab" aria-selected="false" onclick="showTab('had')">
+      🤝 They had...
+    </button>
+    <button class="tab" data-tab="practice-write" role="tab" aria-selected="false" onclick="showTab('practice-write')">
+      ✍️ Prática Escrita
+    </button>
+    <button class="tab" data-tab="practice-speak" role="tab" aria-selected="false" onclick="showTab('practice-speak')">
+      🗣️ Prática de Fala
+    </button>
+  </nav>
+
+  <main class="content-panels">
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="card-inner">
+      <h3 class="section-title">🧠 Overview: O Passado Simples (Past Simple)</h3>
+      <p class="section-sub">
+        Vamos desvendar o Past Simple em inglês, o tempo verbal que usamos para falar de ações que <strong class="text-pink">começaram e terminaram no passado</strong>.
+        É como contar uma história que já aconteceu! 🚀
+      </p>
+
+      <div class="explanation-block">
+        <p>
+          Em português, a gente muda o final do verbo para indicar o passado: "Eu visito" vira "Eu visite<strong class="text-pink">i</strong>", "Ele vai" vira "Ele fo<strong class="text-pink">i</strong>".
+        </p>
+        <p>
+          Em inglês, a lógica é parecida, mas com duas "famílias" de verbos:
+        </p>
+        <ul>
+          <li><strong class="text-green">Verbos Regulares:</strong> A gente adiciona <strong class="text-green">-ED</strong> no final. Fácil, né? 😉</li>
+          <li><strong class="text-pink">Verbos Irregulares:</strong> Ah, esses são os "rebeldes"! Eles mudam completamente. Não tem regra, é memorizar mesmo. Mas calma, vamos te ajudar!</li>
+        </ul>
+      </div>
+
+      <h4 class="sub-title">Como o cérebro brasileiro pensa vs. o inglês:</h4>
+      <div class="explanation-block">
+        <p>
+          Imagine que o inglês é como um jogo de LEGO. Para montar uma frase no passado, você precisa da "peça" do verbo no passado.
+        </p>
+        <p>
+          No português, a peça do verbo já vem "montada" no passado (visitei, fui). No inglês, você pega a peça base (visit, go) e <strong class="text-cyan">transforma</strong> ela para o passado.
+        </p>
+        <p>
+          <strong class="text-cyan">ADHD Tip:</strong> Pense nos verbos irregulares como "palavras secretas" que mudam de forma. Cada uma tem sua própria "senha" para o passado. As regulares são mais previsíveis: é só adicionar o sufixo mágico! ✨
+        </p>
+      </div>
+
+      <h4 class="sub-title">Exercício Rápido: Construa sua frase no Past Simple!</h4>
+      <div class="exercise-section">
+        <h3>Monte a frase: "Ela trabalhou muito ontem."</h3>
+        <p>Selecione os blocos corretos e depois escreva a frase completa.</p>
+        <div class="input-row">
+          <select id="ex-subj">
+            <option value="">Sujeito</option>
+            <option value="I">I</option>
+            <option value="She">She</option>
+            <option value="He">He</option>
+            <option value="We">We</option>
+            <option value="They">They</option>
+          </select>
+          <select id="ex-verb">
+            <option value="">Verbo (passado)</option>
+            <option value="work">work</option>
+            <option value="worked">worked</option>
+            <option value="go">go</option>
+            <option value="went">went</option>
+          </select>
+          <select id="ex-rest">
+            <option value="">Resto da frase</option>
+            <option value="a movie">a movie</option>
+            <option value="very hard">very hard</option>
+            <option value="to school">to school</option>
+          </select>
+        </div>
+        <div class="full-sentence-input">
+          <label for="ex-sentence">Escreva a frase completa aqui:</label>
+          <input type="text" id="ex-sentence" placeholder="Ex: She worked very hard." />
+        </div>
+        <button class="check-btn" onclick="checkOverviewExercise()">Verificar</button>
+        <p id="ex-feedback" class="feedback-message"></p>
+      </div>
+
+      <div class="exercise-section">
+        <h3>Qual a forma passada?</h3>
+        <p>Complete com a forma passada do verbo entre parênteses.</p>
+        <div class="input-row">
+          <label for="ex2-q1">1. I <input type="text" id="ex2-q1-input" placeholder="visited/went" /> my parents yesterday. (visit)</label>
+        </div>
+        <div class="input-row">
+          <label for="ex2-q2">2. He <input type="text" id="ex2-q2-input" placeholder="visited/went" /> to the office. (go)</label>
+        </div>
+        <button class="check-btn" onclick="checkOverviewExercise2()">Verificar</button>
+        <p id="ex2-feedback" class="feedback-message"></p>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: I visited my parents yesterday. -->
+    <section id="tab-visited" class="card-inner" style="display:none;">
+      <h3 class="section-title">🏡 I visited my parents yesterday.</h3>
+      <p class="section-sub">
+        Começando com um verbo <strong class="text-green">regular</strong>! É só adicionar <strong class="text-green">-ED</strong>.
+      </p>
+
+      <div class="example-container">
+        <div class="example-en">
+          <button class="small-btn" onclick="speak('I visited my parents yesterday.')">🔊</button>
+          I visited my parents yesterday.
+        </div>
+        <div class="example-pt">
+          Eu visitei meus pais ontem.
+        </div>
+        <span class="blocks-label">Blocos:</span>
+        <div class="block-container">
+          <span class="block">I</span>
+          <span class="block text-green">visited</span>
+          <span class="block">my parents</span>
+          <span class="block">yesterday</span>
+        </div>
+        <div class="super-tip">
+          <strong>É nosso:</strong> Pense no "-ED" como o "passado" que você cola no verbo. Em português, o "ei" de "visitei" já faz isso!
+        </div>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4>Micro Prática: Escreva os blocos</h4>
+        <div class="input-group">
+          <label for="micro-visited-1">Sujeito:</label>
+          <input type="text" id="micro-visited-1" placeholder="I" />
+        </div>
+        <div class="input-group">
+          <label for="micro-visited-2">Verbo (passado):</label>
+          <input type="text" id="micro-visited-2" placeholder="visited" />
+        </div>
+        <div class="input-group">
+          <label for="micro-visited-3">Resto da frase:</label>
+          <input type="text" id="micro-visited-3" placeholder="my parents yesterday" />
+        </div>
+        <button class="check-btn" onclick="checkMicroPractice('micro-visited', ['I', 'visited', 'my parents yesterday'], 'I visited my parents yesterday.')">
+          Verificar
+        </button>
+        <p id="micro-visited-feedback" class="feedback-message"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: She watched a movie. -->
+    <section id="tab-watched" class="card-inner" style="display:none;">
+      <h3 class="section-title">🍿 She watched a movie.</h3>
+      <p class="section-sub">
+        Mais um verbo <strong class="text-green">regular</strong>. A regra do <strong class="text-green">-ED</strong> continua valendo!
+      </p>
+
+      <div class="example-container">
+        <div class="example-en">
+          <button class="small-btn" onclick="speak('She watched a movie.')">🔊</button>
+          She watched a movie.
+        </div>
+        <div class="example-pt">
+          Ela assistiu a um filme.
+        </div>
+        <span class="blocks-label">Blocos:</span>
+        <div class="block-container">
+          <span class="block">She</span>
+          <span class="block text-green">watched</span>
+          <span class="block">a movie</span>
+        </div>
+        <div class="super-tip">
+          <strong>ADHD Tip:</strong> Percebe como o verbo "watch" (assistir) vira "watched" (assistiu)? O "-ED" é o carimbo do passado!
+        </div>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4>Micro Prática: Escreva os blocos</h4>
+        <div class="input-group">
+          <label for="micro-watched-1">Sujeito:</label>
+          <input type="text" id="micro-watched-1" placeholder="She" />
+        </div>
+        <div class="input-group">
+          <label for="micro-watched-2">Verbo (passado):</label>
+          <input type="text" id="micro-watched-2" placeholder="watched" />
+        </div>
+        <div class="input-group">
+          <label for="micro-watched-3">Resto da frase:</label>
+          <input type="text" id="micro-watched-3" placeholder="a movie" />
+        </div>
+        <button class="check-btn" onclick="checkMicroPractice('micro-watched', ['She', 'watched', 'a movie'], 'She watched a movie.')">
+          Verificar
+        </button>
+        <p id="micro-watched-feedback" class="feedback-message"></p>
+      </div>
+    </section>
+
+    <!-- TAB 4: We worked from home. -->
+    <section id="tab-worked" class="card-inner" style="display:none;">
+      <h3 class="section-title">💻 We worked from home.</h3>
+      <p class="section-sub">
+        Mais um exemplo de verbo <strong class="text-green">regular</strong> no passado. "Work" (trabalhar) vira "worked" (trabalhou).
+      </p>
+
+      <div class="example-container">
+        <div class="example-en">
+          <button class="small-btn" onclick="speak('We worked from home.')">🔊</button>
+          We worked from home.
+        </div>
+        <div class="example-pt">
+          Nós trabalhamos de casa.
+        </div>
+        <span class="blocks-label">Blocos:</span>
+        <div class="block-container">
+          <span class="block">We</span>
+          <span class="block text-green">worked</span>
+          <span class="block">from home</span>
+        </div>
+        <div class="super-tip">
+          <strong>Imagine que:</strong> O "-ED" é o "selo de passado" que você coloca nos verbos que seguem a regra. Simples assim!
+        </div>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4>Micro Prática: Escreva os blocos</h4>
+        <div class="input-group">
+          <label for="micro-worked-1">Sujeito:</label>
+          <input type="text" id="micro-worked-1" placeholder="We" />
+        </div>
+        <div class="input-group">
+          <label for="micro-worked-2">Verbo (passado):</label>
+          <input type="text" id="micro-worked-2" placeholder="worked" />
+        </div>
+        <div class="input-group">
+          <label for="micro-worked-3">Resto da frase:</label>
+          <input type="text" id="micro-worked-3" placeholder="from home" />
+        </div>
+        <button class="check-btn" onclick="checkMicroPractice('micro-worked', ['We', 'worked', 'from home'], 'We worked from home.')">
+          Verificar
+        </button>
+        <p id="micro-worked-feedback" class="feedback-message"></p>
+      </div>
+    </section>
+
+    <!-- TAB 5: He went to the office. -->
+    <section id="tab-went" class="card-inner" style="display:none;">
+      <h3 class="section-title">🚶‍♂️ He went to the office.</h3>
+      <p class="section-sub">
+        Agora, a família dos verbos <strong class="text-pink">irregulares</strong>! Eles mudam de forma.
+        "Go" (ir) vira <strong class="text-pink">"went"</strong> (foi).
+      </p>
+
+      <div class="example-container">
+        <div class="example-en">
+          <button class="small-btn" onclick="speak('He went to the office.')">🔊</button>
+          He went to the office.
+        </div>
+        <div class="example-pt">
+          Ele foi para o escritório.
+        </div>
+        <span class="blocks-label">Blocos:</span>
+        <div class="block-container">
+          <span class="block">He</span>
+          <span class="block irregular">went</span>
+          <span class="block">to the office</span>
+        </div>
+        <div class="super-tip">
+          <strong>Tip: “Go → went”</strong>. Esse é um dos mais comuns! Imagine que "go" tem um "disfarce" para o passado, e esse disfarce é "went".
+        </div>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4>Micro Prática: Escreva os blocos</h4>
+        <div class="input-group">
+          <label for="micro-went-1">Sujeito:</label>
+          <input type="text" id="micro-went-1" placeholder="He" />
+        </div>
+        <div class="input-group">
+          <label for="micro-went-2">Verbo (passado irregular):</label>
+          <input type="text" id="micro-went-2" placeholder="went" />
+        </div>
+        <div class="input-group">
+          <label for="micro-went-3">Resto da frase:</label>
+          <input type="text" id="micro-went-3" placeholder="to the office" />
+        </div>
+        <button class="check-btn" onclick="checkMicroPractice('micro-went', ['He', 'went', 'to the office'], 'He went to the office.')">
+          Verificar
+        </button>
+        <p id="micro-went-feedback" class="feedback-message"></p>
+      </div>
+    </section>
+
+    <!-- TAB 6: They had a meeting. -->
+    <section id="tab-had" class="card-inner" style="display:none;">
+      <h3 class="section-title">🤝 They had a meeting.</h3>
+      <p class="section-sub">
+        Mais um verbo <strong class="text-pink">irregular</strong> super importante: "Have" (ter) vira <strong class="text-pink">"had"</strong> (teve/tiveram).
+      </p>
+
+      <div class="example-container">
+        <div class="example-en">
+          <button class="small-btn" onclick="speak('They had a meeting.')">🔊</button>
+          They had a meeting.
+        </div>
+        <div class="example-pt">
+          Eles tiveram uma reunião.
+        </div>
+        <span class="blocks-label">Blocos:</span>
+        <div class="block-container">
+          <span class="block">They</span>
+          <span class="block irregular">had</span>
+          <span class="block">a meeting</span>
+        </div>
+        <div class="super-tip">
+          <strong>Tip: “Have → had”</strong>. Esse é um "coringa" do passado! Use "had" para tudo que você "teve" ou "possuía" no passado.
+        </div>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4>Micro Prática: Escreva os blocos</h4>
+        <div class="input-group">
+          <label for="micro-had-1">Sujeito:</label>
+          <input type="text" id="micro-had-1" placeholder="They" />
+        </div>
+        <div class="input-group">
+          <label for="micro-had-2">Verbo (passado irregular):</label>
+          <input type="text" id="micro-had-2" placeholder="had" />
+        </div>
+        <div class="input-group">
+          <label for="micro-had-3">Resto da frase:</label>
+          <input type="text" id="micro-had-3" placeholder="a meeting" />
+        </div>
+        <button class="check-btn" onclick="checkMicroPractice('micro-had', ['They', 'had', 'a meeting'], 'They had a meeting.')">
+          Verificar
+        </button>
+        <p id="micro-had-feedback" class="feedback-message"></p>
+      </div>
+    </section>
+
+    <!-- TAB 7: Prática Escrita -->
+    <section id="tab-practice-write" class="card-inner" style="display:none;">
+      <h3 class="section-title">✍️ Prática Escrita: Fixando o Passado</h3>
+      <p class="section-sub">
+        Agora é a sua vez de colocar a mão na massa! Transforme as frases para o Past Simple, prestando atenção se o verbo é regular ou irregular.
+      </p>
+
+      <div class="exercise-section">
+        <h3>Exercício 1: Transforme para o Passado</h3>
+        <p>Escreva a frase completa no Past Simple.</p>
+
+        <div class="input-row">
+          <label for="write-ex1-1">1. (I / play / soccer / last week) →</label>
+          <input type="text" id="write-ex1-1" placeholder="I played soccer last week." />
+        </div>
+        <div class="input-row">
+          <label for="write-ex1-2">2. (She / eat / pizza / yesterday) →</label>
+          <input type="text" id="write-ex1-2" placeholder="She ate pizza yesterday." />
+        </div>
+        <div class="input-row">
+          <label for="write-ex1-3">3. (We / study / English / all night) →</label>
+          <input type="text" id="write-ex1-3" placeholder="We studied English all night." />
+        </div>
+        <div class="input-row">
+          <label for="write-ex1-4">4. (He / see / his friend / at the mall) →</label>
+          <input type="text" id="write-ex1-4" placeholder="He saw his friend at the mall." />
+        </div>
+        <div class="input-row">
+          <label for="write-ex1-5">5. (They / buy / a new car / last month) →</label>
+          <input type="text" id="write-ex1-5" placeholder="They bought a new car last month." />
+        </div>
+        <button class="check-btn" onclick="checkWritingExercise1()">Verificar Respostas</button>
+        <p id="write-ex1-feedback" class="feedback-message"></p>
+      </div>
+
+      <div class="writing-area">
+        <h3>Seu Espaço de Escrita Livre 📝</h3>
+        <p>Escreva 3-5 frases no Past Simple sobre o que você fez ontem ou no último fim de semana. Use verbos regulares e irregulares!</p>
+        <textarea id="write-area" placeholder="Comece a escrever aqui..."></textarea>
+        <span id="char-counter" class="char-counter">0 caracteres</span>
+      </div>
+    </section>
+
+    <!-- TAB 8: Prática de Fala -->
+    <section id="tab-practice-speak" class="card-inner" style="display:none;">
+      <h3 class="section-title">🗣️ Prática de Fala: Solte a Voz no Passado!</h3>
+      <p class="section-sub">
+        A melhor forma de fixar o Past Simple é <strong class="text-cyan">falando</strong>! Use os exemplos que você aprendeu e crie suas próprias frases.
+        Não se preocupe em ser perfeito, o importante é praticar a fluência e a memória muscular da sua boca.
+      </p>
+
+      <div class="explanation-block">
+        <p>
+          <strong>ADHD Tip:</strong> Fale em voz alta! Isso ativa uma parte diferente do seu cérebro e ajuda a memorizar as formas passadas dos verbos.
+          É como se você estivesse "programando" sua boca para falar inglês naturalmente.
+        </p>
+        <p>
+          Repita as frases, mude os sujeitos, mude o resto da frase. Quanto mais você falar, mais natural o Past Simple vai <strong class="text-yellow">ficar</strong> (olha o FICAR aí! 😉).
+        </p>
+      </div>
+
+      <div class="practice-row">
+        <button class="record-btn" id="record-btn" onclick="toggleRecord()">
+          <span id="record-dot">⏺️</span>
+          <span id="record-text">Marcar momento de prática</span>
+        </button>
+        <div class="audio-wrapper">
+          <div id="audio-status">
+            Nenhum áudio real é gravado – é só um gatilho mental.
+            Enquanto estiver vermelho, fale em voz alta por 30–60 segundos frases no Past Simple.
+            Use: <strong>visited, watched, worked, went, had</strong> e outros que você souber! 🎧
+          </div>
+          <button class="delete-btn" onclick="resetPractice()">Resetar status de prática</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-nav">
+    <button class="secondary-btn" onclick="prevTab()">⬅️ Voltar aba</button>
+    <button class="primary-btn" onclick="nextTab()">Próxima aba ➡️</button>
+  </div>
+
+  <div class="export-bar">
+    <span>📋 Copiar para planilha:</span>
+    <button class="small-btn" onclick="copyToSpreadsheet()">Copiar texto da lição</button>
+    <span>• 📄 PDF: use o botão “Exportar em PDF” no topo (print do navegador).</span>
+  </div>
+
+  <footer class="footer-meta">
+    Criado para o app futurista <span class="brand">NEXTATION</span> – O Past Simple descomplicado,
+    do jeito que o cérebro brasileiro realmente aprende. É nosso. 🚀
+  </footer>
+</div>
+
+<script>
+  const tabOrder = ['overview','visited','watched','worked','went','had','practice-write','practice-speak'];
+
+  function showTab(id){
+    document.querySelectorAll('.card-inner').forEach(el => el.style.display='none');
+    const target = document.getElementById('tab-'+id);
+    if(target) target.style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>{
+      const isActive = t.dataset.tab === id;
+      t.classList.toggle('active', isActive);
+      if(isActive) t.classList.add('completed'); // Mark tab as completed when visited
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  function nextTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx < tabOrder.length-1) showTab(tabOrder[idx+1]);
+  }
+
+  function prevTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx > 0) showTab(tabOrder[idx-1]);
+  }
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){
+      alert('Seu navegador não suporta áudio (SpeechSynthesis).');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.98;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }
+
+  // Normalize function for checking answers (case-insensitive, ignores punctuation)
+  function normalizeSimple(str){
+    if(!str) return '';
+    let out = str.toLowerCase();
+    out = out.replace(/[.,!?]/g, ''); // Remove common punctuation
+    out = out.replace(/\s{2,}/g, ' '); // Replace multiple spaces with single space
+    out = out.trim();
+    return out;
+  }
+
+  // Overview Exercise 1: Build a sentence
+  function checkOverviewExercise(){
+    const subj = document.getElementById('ex-subj').value;
+    const verb = document.getElementById('ex-verb').value;
+    const rest = document.getElementById('ex-rest').value;
+    const sentence = document.getElementById('ex-sentence').value;
+    const feedback = document.getElementById('ex-feedback');
+
+    if(!subj || !verb || !rest){
+      feedback.textContent = 'Escolha todos os blocos: sujeito, verbo e resto.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+    if(!sentence || !sentence.trim()){
+      feedback.textContent = 'Agora escreva a frase completa em inglês.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+
+    const target = subj + ' ' + verb + ' ' + rest + '.';
+    const userNorm = normalizeSimple(sentence);
+    const targetNorm = normalizeSimple(target);
+
+    if(userNorm === targetNorm){
+      feedback.textContent = `Perfeito! "${target}" – blocos na ordem certa. ✅`;
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = `Quase. Modelo esperado: "${target}"`;
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+  // Overview Exercise 2: Fill in the past form
+  function checkOverviewExercise2(){
+    const q1Input = document.getElementById('ex2-q1-input').value;
+    const q2Input = document.getElementById('ex2-q2-input').value;
+    const feedback = document.getElementById('ex2-feedback');
+
+    const target1 = 'visited';
+    const target2 = 'went';
+
+    const ok1 = normalizeSimple(q1Input) === normalizeSimple(target1);
+    const ok2 = normalizeSimple(q2Input) === normalizeSimple(target2);
+
+    if(ok1 && ok2){
+      feedback.textContent = 'Excelente! "visited" e "went". Fixado! ✅';
+      feedback.style.color = '#4dff9b';
+    }else if(ok1 || ok2){
+      feedback.textContent = 'Metade certa. Confere a outra forma passada.';
+      feedback.style.color = '#ffe25f';
+    }else{
+      feedback.textContent = 'Ainda não. Lembre-se: visit → visited, go → went.';
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+
+  // Micro Practice Check Function for individual tabs
+  function checkMicroPractice(exerciseId, correctAnswers, fullSentence) {
+    let allCorrect = true;
+    const inputs = [];
+    for (let i = 1; i <= correctAnswers.length; i++) {
+      const input = document.getElementById(`${exerciseId}-${i}`);
+      inputs.push(input);
+      if (input && normalizeSimple(input.value) !== normalizeSimple(correctAnswers[i-1])) {
+        allCorrect = false;
+      }
+    }
+    const feedback = document.getElementById(`${exerciseId}-feedback`);
+
+    if (feedback) {
+      if (allCorrect) {
+        feedback.textContent = `Perfeito! "${fullSentence}" ✅`;
+        feedback.style.color = '#4dff9b';
+      } else {
+        feedback.textContent = `Quase. Tente novamente. A frase completa é: "${fullSentence}"`;
+        feedback.style.color = '#ff8aa8';
+      }
+    }
+  }
+
+  // Writing Exercise 1: Transform sentences
+  function checkWritingExercise1(){
+    const q1 = document.getElementById('write-ex1-1').value;
+    const q2 = document.getElementById('write-ex1-2').value;
+    const q3 = document.getElementById('write-ex1-3').value;
+    const q4 = document.getElementById('write-ex1-4').value;
+    const q5 = document.getElementById('write-ex1-5').value;
+    const feedback = document.getElementById('write-ex1-feedback');
+
+    const targets = [
+      'I played soccer last week.',
+      'She ate pizza yesterday.',
+      'We studied English all night.',
+      'He saw his friend at the mall.',
+      'They bought a new car last month.'
+    ];
+
+    let allCorrect = true;
+    const userAnswers = [q1, q2, q3, q4, q5];
+    for(let i=0; i<targets.length; i++){
+      if(normalizeSimple(userAnswers[i]) !== normalizeSimple(targets[i])){
+        allCorrect = false;
+        break;
+      }
+    }
+
+    if(allCorrect){
+      feedback.textContent = 'Excelente! Todas as frases estão corretas no Past Simple. ✅';
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = 'Algumas respostas estão incorretas. Revise as formas passadas dos verbos.';
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+
+  const writeArea = document.getElementById('write-area');
+  const counterEl = document.getElementById('char-counter');
+  if(writeArea && counterEl){
+    writeArea.addEventListener('input', () => {
+      counterEl.textContent = writeArea.value.length + ' caracteres';
+    });
+  }
+
+  let recording = false;
+  function toggleRecord(){
+    recording = !recording;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    if(recording){
+      btn.classList.add('recording');
+      dot.textContent = '🔴';
+      txt.textContent = 'Praticando agora...';
+      status.innerHTML = 'Momento de prática: fale em voz alta suas frases no Past Simple. Use: <strong>visited, watched, worked, went, had</strong> e outros que você souber! 🎧';
+    }else{
+      btn.classList.remove('recording');
+      dot.textContent = '⏺️';
+      txt.textContent = 'Marcar momento de prática';
+      status.textContent = 'Prática pausada. Clique de novo quando quiser focar na fala.';
+    }
+  }
+
+  function resetPractice(){
+    recording = false;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    btn.classList.remove('recording');
+    dot.textContent = '⏺️';
+    txt.textContent = 'Marcar momento de prática';
+    status.innerHTML = 'Nenhum áudio real é gravado – use o botão como compromisso de prática em voz alta. 🎧';
+  }
+
+  function copyToSpreadsheet(){
+    const text = collectLessonText();
+    if(!navigator.clipboard){
+      alert('Seu navegador não permite cópia automática. Selecione o texto manualmente.');
+      return;
+    }
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('Conteúdo copiado! Cole (Ctrl+V) na sua planilha.');
+    }).catch(()=>{
+      alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+    });
+  }
+
+  function collectLessonText(){
+    const blocks = [];
+    document.querySelectorAll('.card-inner').forEach(inner=>{
+      const clone = inner.cloneNode(true);
+      // Remove interactive elements and non-content parts from the cloned content
+      clone.querySelectorAll('button, input, textarea, select, label, .micro-practice-section, .super-tip, .char-counter, .feedback-message, .controls-row, .export-bar, .footer-nav, .footer-meta, .neon-header, .tabs, .app, .block-container, .example-en, .example-pt, .section-sub, .section-title, .sub-title, .exercise-section').forEach(el=>el.remove());
+      // Clean up extra spaces/newlines
+      let cleanedText = clone.innerText.trim();
+      cleanedText = cleanedText.replace(/\s{2,}/g, ' '); // Replace multiple spaces with single space
+      cleanedText = cleanedText.replace(/\n\s*\n/g, '\n\n'); // Replace multiple newlines with double newline
+      blocks.push(cleanedText);
+    });
+    return blocks.join('\n\n-----------------------------\n\n');
+  }
+
+  // Initial tab display
+  document.addEventListener('DOMContentLoaded', () => {
+    showTab('overview');
+  });
+</script>
+</body>
+</html>
